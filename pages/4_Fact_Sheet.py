@@ -447,7 +447,8 @@ with t_peer:
                      'VOLATILITY', 'SHARPE', 'PRICE_TO_EARNINGS', 'EXPENSE']
 
     df_cat = df[df['SCHEME_CATEGORY'] == fund_category].sort_values(by='1_YEAR_RETURN', ascending=False)
-    df_cat['AUM'] = df_cat['AUM'].apply(lambda x: int(x))
+    df_cat['AUM'] = (pd.to_numeric(df_cat['AUM'].astype(str).str.replace(',', ''), errors='coerce').fillna(0).astype(int))
+    #df_cat['AUM'] = df_cat['AUM'].apply(lambda x: int(x))
     df_cat['AGE'] = df_cat['AGE'].apply(lambda x: round(x/365,2))
 
     df_cat['RANK'] = df_cat['1_YEAR_RETURN'].rank(ascending=False, method='dense')
